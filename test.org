@@ -1,4 +1,0 @@
-org
-#+begin_src jupyter-python
-import sys; sys.version
-#+end_src

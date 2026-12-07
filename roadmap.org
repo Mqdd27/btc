@@ -1,29 +1,31 @@
 # Step-by-step building model
 
-1. Setup
+- Setup
     Python, pandas, numpy, matplotlib, scikit-learn, lightgbm, torch, Jupyter.
     Sumber data: yfinance (harian, gampang), atau ccxt / API publik Binance (intraday, lebih detail).
-2. Ambil dan rapikan data
+- Ambil dan rapikan data
     Ambil OHLCV BTC (open, high, low, close, volume), harian dulu.
     Cek missing value, duplikat, dan timezone.
-3. Eksplorasi (EDA)
+- Eksplorasi (EDA)
     Plot harga dan log return. Lihat volatilitas dari waktu ke waktu.
     Cek apakah return stasioner (uji ADF dari statsmodels).
-4. Baseline
+- Baseline
     Hitung MAE dan RMSE untuk baseline naif.
     Hitung directional accuracy (persentase tebakan arah yang benar). Di sinilah model lo harus ngalahin baseline.
-5. Feature engineering
+- Feature engineering
     Lag return (1, 2, 3, 7 hari), rolling mean dan std, RSI, MACD, Bollinger Band, perubahan volume.
     Semua fitur dihitung dengan data yang tersedia sampai hari itu aja.
-6. Split dan validasi
+- Split dan validasi
     Train → validation → test, urut waktu, tanpa shuffle.
     Lebih bagus lagi pakai walk-forward validation: latih di masa lalu, uji di periode berikutnya, lalu geser terus.
-7. Model
+- Setting up hyperparameters
+    Pakai atau cari metode untuk decide best hyperparameter untuk model
+- Model
     Mulai dari LightGBM atau XGBoost dengan fitur di atas.
     Lanjut ke LSTM/GRU: ambil window 30–60 hari sebagai input, target = return besok.
-8. Evaluasi dan backtest
+- Evaluasi dan backtest
     Bandingkan dengan baseline di test set yang nggak pernah dilihat model.
     Kalau mau lanjut, simulasikan strategi sederhana (beli kalau prediksi naik) dengan biaya transaksi. Biasanya hasilnya jauh lebih jelek dari yang kelihatan di metrik.
-9. Iterasi dan dokumentasi
+- Iterasi dan dokumentasi
     Catat setiap eksperimen (fitur, parameter, hasil). Pakai MLflow atau cukup spreadsheet.
     Terima kalau hasilnya cuma sedikit di atas baseline. Itu udah wajar.
