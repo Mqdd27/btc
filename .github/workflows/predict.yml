@@ -2,7 +2,7 @@ name: Auto Update Prediction
 
 on:
   schedule:
-    - cron: "0 0 * * *"   # jalan otomatis tiap hari 00:00 UTC = 07:00 WIB
+    - cron: "10 0 * * *"   # jalan otomatis tiap hari 00:00 UTC = 07:00 WIB
   workflow_dispatch:       # tombol "Run workflow" buat ngetes manual
 
 permissions:
