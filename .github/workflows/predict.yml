@@ -23,7 +23,7 @@ jobs:
         run: pip install -r requirements.txt nbconvert ipykernel tabulate
 
       - name: Run notebook
-        run: jupyter nbconvert --to notebook --execute main.ipynb --output executed.ipynb
+        run: jupyter nbconvert --to notebook --execute main.ipynb --ExecutePreprocessor.kernel_name=python3 --output executed.ipynb
 
       - name: Update README
         run: python update_readme.py
