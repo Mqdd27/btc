@@ -1,0 +1,37 @@
+name: Auto Update Prediction
+
+on:
+  schedule:
+    - cron: "0 0 * * *"   # jalan otomatis tiap hari 00:00 UTC = 07:00 WIB
+  workflow_dispatch:       # tombol "Run workflow" buat ngetes manual
+
+permissions:
+  contents: write
+
+jobs:
+  predict:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install deps
+        run: pip install -r requirements.txt nbconvert ipykernel tabulate
+
+      - name: Run notebook
+        run: jupyter nbconvert --to notebook --execute model.ipynb --output executed.ipynb
+
+      - name: Update README
+        run: python update_readme.py
+
+      - name: Commit & push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add README.md prediction.png predictions.csv
+          git diff --staged --quiet || git commit -m "🤖 auto update prediction"
+          git push
