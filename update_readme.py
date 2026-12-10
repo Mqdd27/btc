@@ -3,9 +3,19 @@ import pandas as pd
 
 df = pd.read_csv("predictions.csv")
 table = df.to_markdown(index=False)  # butuh package 'tabulate'
-now = datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")
+now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
-content = f"_Update terakhir: {now}_\n\n{table}\n\n![chart](prediction.png)"
+# riwayat 7 hari terakhir yang nilai aktualnya sudah ada (✅ = aktual masuk kisaran 80%)
+h = pd.read_csv("history.csv").dropna().tail(7).iloc[::-1]
+cek = lambda r, k: f"{r[k+'_pred']:.2f} ({r[k+'_lo']:.2f} - {r[k+'_hi']:.2f}) → {r[k+'_aktual']:.2f} {'✅' if r[k+'_lo'] <= r[k+'_aktual'] <= r[k+'_hi'] else '❌'}"
+riwayat = pd.DataFrame({
+    "Tanggal": h["Tanggal"],
+    "Perubahan penutupan (%): prediksi (80%) → aktual": [cek(r, "abs") for _, r in h.iterrows()],
+    "Rentang High-Low (%): prediksi (80%) → aktual":    [cek(r, "hl") for _, r in h.iterrows()],
+}).to_markdown(index=False) if len(h) else "_Belum ada (nilai aktual muncul sehari setelah tanggal prediksi)._"
+
+content = (f"_Update terakhir: {now}_\n\n{table}\n\n![chart](prediction.png)\n\n"
+           f"### Riwayat prediksi vs aktual\n\n{riwayat}")
 
 with open("README.md", encoding="utf-8") as f:
     readme = f.read()
