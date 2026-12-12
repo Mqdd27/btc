@@ -23,7 +23,7 @@ jobs:
         run: pip install -r requirements.txt nbconvert ipykernel tabulate
 
       - name: Run notebook
-        run: jupyter nbconvert --to notebook --execute main.ipynb --ExecutePreprocessor.kernel_name=python3 --output executed.ipynb
+        run: jupyter nbconvert --to notebook --execute main.ipynb --ExecutePreprocessor.kernel_name=python3 --TagRemovePreprocessor.enabled=True --TagRemovePreprocessor.remove_cell_tags experiment --output executed.ipynb   # skip cell bertag experiment (XGBoost/LSTM)
 
       - uses: actions/upload-artifact@v4   # notebook + output tiap cell, buat dicek kalau perlu
         if: always()
