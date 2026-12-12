@@ -14,8 +14,14 @@ riwayat = pd.DataFrame({
     "Rentang High-Low (%): prediksi (80%) → aktual":    [cek(r, "hl") for _, r in h.iterrows()],
 }).to_markdown(index=False) if len(h) else "_Belum ada (nilai aktual muncul sehari setelah tanggal prediksi)._"
 
+# backtest walk-forward kisaran 80% (dari cell 9 notebook)
+bt = pd.read_csv("backtest.csv")
+backtest = (f"Periode {bt['Periode'][0]}. Ideal: masuk 80%, di bawah 10%, di atas 10%.\n\n"
+            + bt.drop(columns="Periode").to_markdown(index=False))
+
 content = (f"_Update terakhir: {now}_\n\n{table}\n\n![chart](prediction.png)\n\n"
-           f"### Riwayat prediksi vs aktual\n\n{riwayat}")
+           f"### Riwayat prediksi vs aktual\n\n{riwayat}\n\n"
+           f"### Backtest kisaran 80% (365 hari terakhir)\n\n{backtest}")
 
 with open("README.md", encoding="utf-8") as f:
     readme = f.read()
