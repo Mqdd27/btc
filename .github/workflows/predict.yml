@@ -25,6 +25,12 @@ jobs:
       - name: Run notebook
         run: jupyter nbconvert --to notebook --execute main.ipynb --ExecutePreprocessor.kernel_name=python3 --output executed.ipynb
 
+      - uses: actions/upload-artifact@v4   # notebook + output tiap cell, buat dicek kalau perlu
+        if: always()
+        with:
+          name: executed-notebook
+          path: executed.ipynb
+
       - name: Update README
         run: python update_readme.py
 
