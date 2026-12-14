@@ -1,11 +1,11 @@
 ## 📈 Prediksi Terbaru
 <!-- PREDICTION:START -->
-_Update terakhir: 2026-12-13 13:48 UTC_
+_Update terakhir: 2026-12-14 00:40 UTC_
 
 | Prediksi untuk   | Target                        |   Prediksi (%) | Kisaran 80% (%)   | Kisaran harga (USD)   |
 |:-----------------|:------------------------------|---------------:|:------------------|:----------------------|
-| 2026-12-13       | Perubahan harga penutupan     |           2.19 | 0.56 - 4.04       | $46,581 - $48,670     |
-| 2026-12-13       | Rentang High-Low dalam sehari |           4.96 | 3.00 - 7.02       | $45,264 - $49,987     |
+| 2026-12-14       | Perubahan harga penutupan     |           2.28 | 0.64 - 4.13       | $46,514 - $48,688     |
+| 2026-12-14       | Rentang High-Low dalam sehari |           4.51 | 2.53 - 6.58       | $45,454 - $49,749     |
 
 ![chart](prediction.png)
 
@@ -13,6 +13,7 @@ _Update terakhir: 2026-12-13 13:48 UTC_
 
 | Tanggal    | Perubahan penutupan (%): prediksi (80%) → aktual   | Rentang High-Low (%): prediksi (80%) → aktual   |
 |:-----------|:---------------------------------------------------|:------------------------------------------------|
+| 2026-12-13 | 2.19 (0.56 - 4.04) → 0.05 ❌                       | 4.96 (3.00 - 7.02) → 2.74 ❌                    |
 | 2026-12-12 | 2.66 (1.03 - 4.53) → 1.41 ✅                       | 5.49 (3.56 - 7.56) → 2.83 ❌                    |
 | 2026-12-11 | 4.41 (2.78 - 6.36) → 0.09 ❌                       | 9.53 (7.61 - 11.69) → 3.82 ❌                   |
 | 2026-12-10 | 3.84 (2.21 - 5.71) → 6.97 ❌                       | 8.77 (6.85 - 10.94) → 7.98 ✅                   |
@@ -20,7 +21,7 @@ _Update terakhir: 2026-12-13 13:48 UTC_
 
 ### Backtest kisaran 80% (365 hari terakhir)
 
-Periode 2025-12-13 s/d 2026-12-12. Ideal: masuk 80%, di bawah 10%, di atas 10%.
+Periode 2025-12-14 s/d 2026-12-13. Ideal: masuk 80%, di bawah 10%, di atas 10%.
 
 | Target                        |   Masuk kisaran (%) |   Di bawah batas (%) |   Di atas batas (%) |
 |:------------------------------|--------------------:|---------------------:|--------------------:|
