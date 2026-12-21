@@ -1,11 +1,11 @@
 ## 📈 Prediksi Terbaru
 <!-- PREDICTION:START -->
-_Update terakhir: 2026-12-20 05:33 UTC_
+_Update terakhir: 2026-12-21 00:41 UTC_
 
 | Prediksi untuk   | Target                        |   Prediksi (%) | Kisaran 80% (%)   | Kisaran harga (USD)   |
 |:-----------------|:------------------------------|---------------:|:------------------|:----------------------|
-| 2026-12-20       | Perubahan harga penutupan     |           1.9  | 0.26 - 3.74       | $46,184 - $47,969     |
-| 2026-12-20       | Rentang High-Low dalam sehari |           4.35 | 2.40 - 6.40       | $45,030 - $49,124     |
+| 2026-12-21       | Perubahan harga penutupan     |           2.03 | 0.40 - 3.87       | $45,501 - $47,385     |
+| 2026-12-21       | Rentang High-Low dalam sehari |           4.16 | 2.21 - 6.21       | $44,513 - $48,373     |
 
 ![chart](prediction.png)
 
@@ -13,20 +13,20 @@ _Update terakhir: 2026-12-20 05:33 UTC_
 
 | Tanggal    | Perubahan penutupan (%): prediksi (80%) → aktual   | Rentang High-Low (%): prediksi (80%) → aktual   |
 |:-----------|:---------------------------------------------------|:------------------------------------------------|
+| 2026-12-20 | 1.90 (0.26 - 3.74) → 1.35 ✅                       | 4.35 (2.40 - 6.40) → 3.67 ✅                    |
 | 2026-12-19 | 2.32 (0.68 - 4.16) → 2.92 ✅                       | 4.98 (3.02 - 7.03) → 3.75 ✅                    |
 | 2026-12-18 | 2.47 (0.83 - 4.31) → 2.00 ✅                       | 5.19 (3.24 - 7.24) → 5.26 ✅                    |
 | 2026-12-17 | 2.26 (0.60 - 4.10) → 1.83 ✅                       | 4.63 (2.65 - 6.68) → 5.85 ✅                    |
 | 2026-12-16 | 3.17 (1.53 - 5.01) → 0.61 ❌                       | 6.47 (4.49 - 8.52) → 6.21 ✅                    |
 | 2026-12-15 | 3.09 (1.44 - 4.93) → 3.13 ✅                       | 6.24 (4.26 - 8.30) → 5.67 ✅                    |
 | 2026-12-14 | 2.28 (0.64 - 4.13) → 3.91 ✅                       | 4.51 (2.53 - 6.58) → 6.51 ✅                    |
-| 2026-12-13 | 2.19 (0.56 - 4.04) → 0.05 ❌                       | 4.96 (3.00 - 7.02) → 2.74 ❌                    |
 
 ### Backtest kisaran 80% (365 hari terakhir)
 
-Periode 2025-12-20 s/d 2026-12-19. Ideal: masuk 80%, di bawah 10%, di atas 10%.
+Periode 2025-12-21 s/d 2026-12-20. Ideal: masuk 80%, di bawah 10%, di atas 10%.
 
 | Target                        |   Masuk kisaran (%) |   Di bawah batas (%) |   Di atas batas (%) |
 |:------------------------------|--------------------:|---------------------:|--------------------:|
-| Perubahan harga penutupan     |                75.9 |                 12.3 |                11.8 |
-| Rentang High-Low dalam sehari |                79.5 |                  9.9 |                10.7 |
+| Perubahan harga penutupan     |                76.2 |                 12.1 |                11.8 |
+| Rentang High-Low dalam sehari |                79.7 |                  9.6 |                10.7 |
 <!-- PREDICTION:END -->
