@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prediksi Gerak Bitcoin: rekam jejak harian</title>
+<meta name="description" content="Prediksi harian seberapa jauh harga Bitcoin bergerak, dengan kisaran 80% yang dicocokkan dengan hasil aslinya setiap hari.">
+<meta name="theme-color" content="#8fc9e8">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/alfa-slab-one-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-t="abs">
+<a class="skip" href="#rekam-jejak">Langsung ke rekam jejak</a>
+<header class="wrap">
+  <a class="name" href="./">Prediksi Gerak Bitcoin</a>
+  <nav aria-label="Bagian halaman">
+    <a href="#rekam-jejak">Rekam jejak</a>
+    <a href="#ketepatan">Ketepatan</a>
+    <a href="#cara-kerja">Cara kerja</a>
+    <a href="https://github.com/Mqdd27/btc">Kode</a>
+  </nav>
+</header>
+<main>
+<section class="wrap hero" id="rekam-jejak">
+  <div class="intro">
+    <h1 aria-live="polite">{{HEADLINE}}</h1>
+    <p>Tiap pagi satu lembar baru: tebakan seberapa jauh harga Bitcoin bergerak hari itu, bukan ke mana arahnya. Besoknya hasil aslinya ditulis, termasuk saat meleset.</p>
+  </div>
+  <div class="cal">
+    <div class="tools">
+      <fieldset class="switch js"><legend class="sr">Yang diprediksi</legend>
+        <label><input type="radio" name="t" value="abs" checked><span>Harga penutupan</span></label>
+        <label><input type="radio" name="t" value="hl"><span>Rentang High-Low</span></label>
+      </fieldset>
+      <div class="pager" id="pager" hidden>
+        <button type="button" id="prev" aria-label="Bulan sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <span id="m-name" aria-live="polite"></span>
+        <button type="button" id="next" aria-label="Bulan berikutnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div id="months">{{MONTHS}}</div>
+    <p class="key"><span><i class="rng"></i>kisaran 80%</span><span><i class="dot"></i>hasil asli</span><span class="js">Pilih tanggal untuk membuka lembarnya.</span></p>
+  </div>
+  <div class="pad" id="pad">
+    <p class="board" id="p-board">Prediksi terbaru</p>
+    <div class="stack"><article class="sheet" id="sheet" aria-live="polite">
+      <p class="my"><span id="p-month"></span><span id="p-year"></span></p>
+      <p class="num" id="p-num"></p>
+      <p class="wd" id="p-wd"></p>
+      <div class="info">
+        <p id="p-lead"></p>
+        <p class="big" id="p-big"></p>
+        <div class="scale" aria-hidden="true"><i class="rng" id="p-rng"></i><i class="dot" id="p-dot"></i></div>
+        <p id="p-range"></p>
+        <p id="p-note"></p>
+      </div>
+    </article></div>
+  </div>
+</section>
+
+<section class="paper" id="ketepatan"><div class="wrap">
+  <h2>Seberapa sering kisarannya benar?</h2>
+  <p class="lede">Kisaran 80% yang jujur memuat hasil asli di 80 dari 100 hari, lalu meleset kira-kira sama sering ke bawah dan ke atas. {{CAVEAT}}</p>
+  <div class="scroll"><table class="cover">
+    <thead><tr><th scope="col"><span class="sr">Sumber</span></th><th scope="col" class="n">Masuk</th><td class="g"></td><th scope="col" class="n">Terlalu kecil</th><th scope="col" class="n">Terlalu besar</th></tr></thead>
+    {{COVERAGE}}
+  </table></div>
+  <p class="fine">Terlalu kecil: harga bergerak lebih sedikit dari batas bawah. Terlalu besar: lebih jauh dari batas atas. Backtest memakai data {{PERIODE}}; untuk tiap hari, model hanya melihat data sebelum hari itu.</p>
+</div></section>
+
+<section class="wall" id="arah"><div class="wrap two">
+  <div>
+    <h2>Kenapa arahnya tidak ditebak?</h2>
+    <p>Karena sudah dicoba dan tidak berhasil. Regresi linear, XGBoost, dan LSTM diuji di lima periode berurutan. Tidak satu pun mengalahkan tebakan paling malas, yaitu harga tidak berubah. Arah yang ditebak benar hanya 48 sampai 51%, setara lempar koin.</p>
+    <p>Besarnya gerakan lain cerita. Hari yang ditebak ramai memang lebih ramai.</p>
+  </div>
+  <figure>
+    <figcaption>Rentang High-Low rata-rata di 374 hari uji, dikelompokkan menurut tebakan model</figcaption>
+    <table class="quint">
+      <thead><tr><th scope="col">Tebakan model</th><th scope="col" class="n">Ditebak</th><th scope="col" class="n">Terjadi</th><th aria-hidden="true"></th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Paling tenang</th><td class="n">2,33%</td><td class="n">2,25%</td><td class="q" aria-hidden="true"><i style="width:43.2%"></i></td></tr>
+      <tr><th scope="row">Tenang</th><td class="n">2,89%</td><td class="n">2,66%</td><td class="q" aria-hidden="true"><i style="width:51.1%"></i></td></tr>
+      <tr><th scope="row">Sedang</th><td class="n">3,30%</td><td class="n">3,52%</td><td class="q" aria-hidden="true"><i style="width:67.6%"></i></td></tr>
+      <tr><th scope="row">Ramai</th><td class="n">3,82%</td><td class="n">3,71%</td><td class="q" aria-hidden="true"><i style="width:71.2%"></i></td></tr>
+      <tr><th scope="row">Paling ramai</th><td class="n">5,20%</td><td class="n">5,21%</td><td class="q" aria-hidden="true"><i style="width:100%"></i></td></tr>
+      </tbody>
+    </table>
+  </figure>
+</div></section>
+
+<section class="paper" id="cara-kerja"><div class="wrap">
+  <h2>Yang terjadi setiap pagi</h2>
+  <ol class="steps">
+    <li><h3>Ambil data</h3><p>Candle harian BTCUSDT dari Binance sejak 2020. Candle hari ini dibuang karena belum selesai.</p></li>
+    <li><h3>Hitung fitur</h3><p>22 angka dari hari-hari sebelumnya: perubahan harga, rentang, volume, RSI, dan MACD. Tidak ada yang mengintip hari yang ditebak.</p></li>
+    <li><h3>Tebak besarnya</h3><p>Regresi linear dilatih ulang dengan semua data. Di data uji, error rentang High-Low (RMSE) 8,4% lebih rendah daripada rata-rata 7 hari.</p></li>
+    <li><h3>Beri kisaran</h3><p>Batas bawah dan atas diambil dari persentil 10 dan 90 kesalahan model di data uji.</p></li>
+    <li><h3>Tulis hasil kemarin</h3><p>Angka asli dicocokkan dengan tebakan kemarin, lalu disimpan ke repo oleh GitHub Actions.</p></li>
+  </ol>
+  <p class="links"><a class="btn" href="https://github.com/Mqdd27/btc/blob/master/main.ipynb">Buka notebook</a><a href="https://github.com/Mqdd27/btc/blob/master/history.csv">Lihat data mentah (CSV)</a></p>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <p>Prediksi terakhir untuk {{UPDATED}}. Satu hari dihitung menurut UTC, yaitu 07.00 sampai 07.00 WIB.</p>
+  <p>Proyek belajar, bukan saran keuangan.</p>
+</div></footer>
+<script type="application/json" id="data">{{DATA}}</script>
+<script src="app.js"></script>
+</body>
+</html>
